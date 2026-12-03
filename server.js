@@ -2,7 +2,7 @@
 require("dotenv").config();
 
 const express = require("express");
-const connectDB = require("./src/config/database");
+const connectDB = require("./config/database.js");
 
 const app = express();
 
@@ -12,13 +12,13 @@ app.get("/", (req, res) => {
   res.send("MessWala Backend is Running!");
 });
 
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT || 3000;
 
 const startServer = async () => {
   await connectDB();
 
   app.listen(PORT, () => {
-    console.log(`Server running on port ${PORT}`);
+    console.log(`\x1b[34mServer running on port ${PORT}\x1b[0m`);
   });
 };
 
