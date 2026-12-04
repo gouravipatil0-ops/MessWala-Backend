@@ -7,7 +7,7 @@ const connectDB = require("./config/database.js");
 const app = express();
 
 app.use(express.json());
-// hiii this is prajaktha
+// hiii this is prajaktha kute mern stack
 app.get("/", (req, res) => {
   res.send("MessWala Backend is Running!");
 });
