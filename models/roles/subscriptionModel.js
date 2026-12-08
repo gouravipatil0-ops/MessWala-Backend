@@ -1,7 +1,7 @@
 
 import mongoose from "mongoose";
 import { randomUUID } from "crypto";
-import { MealType, SubscriptionStatus } from "../shared/enums.js";
+import { MealType, SubscriptionStatus } from "../../shared/enums.js";
 
 const subscriptionSchema = new mongoose.Schema(
   {
