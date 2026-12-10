@@ -5,7 +5,10 @@ dotenv
 bcryptjs
 jsonwebtoken
 nodemon
-
+helmet
+express-rate-limit
+pino
+pino-http
 
 // Run this below command to get all install dependencies in a instant
 Get-Content dependencies.txt | ForEach-Object { npm install $_ }
