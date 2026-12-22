@@ -1,6 +1,6 @@
 
-const mongoose = require("mongoose");
 
+import { Mongoose } from "mongoose";
 const idempotencySchema = new mongoose.Schema(
   {
     key: {

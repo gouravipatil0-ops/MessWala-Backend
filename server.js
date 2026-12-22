@@ -1,24 +1,21 @@
-const dns = require("node:dns");
+import { setServers } from "node:dns";
+import "dotenv/config";
+import express from "express";
+import connectDB from "./config/database.js";
 
-dns.setServers(["8.8.8.8", "1.1.1.1"]);
+setServers(["8.8.8.8", "1.1.1.1"]);
 
-
-require("dotenv").config();
-
-const express = require("express");
-const connectDB = require("./config/database.js");
-
-const app = express();
+export const app = express();
 
 app.use(express.json());
 // hiii this is prajaktha kute mern stack
-app.get("/", (req, res) => {
+app.get("/", (_req, res) => {
   res.send("MessWala Backend is Running!");
 });
 
 const PORT = process.env.PORT || 3000;
 
-const startServer = async () => {
+export const startServer = async () => {
   await connectDB();
 
   app.listen(PORT, () => {
