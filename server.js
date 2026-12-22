@@ -1,13 +1,20 @@
 
-require("dotenv").config();
+import dns from "node:dns";
+import "dotenv/config";
+import express from "express";
+import connectDB from "./config/database.js";
+import authRoutes from "./models/auth/auth.routes.js"
+import router from "./routes/auditTest.routes.js";
 
-const express = require("express");
-const connectDB = require("./config/database.js");
+dns.setServers(["8.8.8.8", "1.1.1.1"]);
 
 const app = express();
 
 app.use(express.json());
-// hiii this is prajaktha
+app.use("/api/auth", authRoutes);
+app.use("/api/audit-test", router);
+
+// Home route
 app.get("/", (req, res) => {
   res.send("MessWala Backend is Running!");
 });
@@ -15,11 +22,20 @@ app.get("/", (req, res) => {
 const PORT = process.env.PORT || 3000;
 
 const startServer = async () => {
-  await connectDB();
+  try {
+    await connectDB();
 
-  app.listen(PORT, () => {
-    console.log(`\x1b[34mServer running on port ${PORT}\x1b[0m`);
-  });
+    app.listen(PORT, () => {
+      console.log(
+        `Server running on port ${PORT}`
+      );
+    });
+  } catch (error) {
+    console.error("Server startup failed:", error);
+    process.exit(1);
+  }
 };
 
 startServer();
+
+export default app;
