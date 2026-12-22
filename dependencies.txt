@@ -1,0 +1,11 @@
+express
+mongoose
+cors
+dotenv
+bcryptjs
+jsonwebtoken
+nodemon
+
+
+// Run this below command to get all install dependencies in a instant
+Get-Content dependencies.txt | ForEach-Object { npm install $_ }
